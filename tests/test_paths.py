@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from src.paths import ENV_VAR_MAP, get_repo_path
+from src.paths import ENV_VAR_MAP, get_repo_path, z_butt_dir
 
 
 class TestRepoPaths(unittest.TestCase):
@@ -66,6 +66,14 @@ class TestRepoPaths(unittest.TestCase):
             with mock.patch.dict(os.environ, {}, clear=True):
                 with self.assertRaises(FileNotFoundError):
                     get_repo_path("sculpt-keycaps", root_dir=root)
+
+    def test_z_butt_env_var_override(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env_target = Path(tmp) / "custom_z_butt"
+            env_target.mkdir()
+
+            with mock.patch.dict(os.environ, {ENV_VAR_MAP["z-butt"]: str(env_target)}):
+                self.assertEqual(z_butt_dir(), env_target.resolve())
 
 
 if __name__ == "__main__":

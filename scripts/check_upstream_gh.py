@@ -248,7 +248,8 @@ def main() -> int:
     args = parser.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    results = [compare_repo(entry) for entry in manifest]
+    watched = [e for e in manifest if e.get("watch_upstream", True)]
+    results = [compare_repo(entry) for entry in watched]
     markdown, fingerprint = build_report(results)
     write_step_summary(markdown)
 

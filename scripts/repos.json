@@ -5,7 +5,8 @@
     "upstream": "sa20001/keycap_playground_web",
     "default_branch": "master",
     "license": "MIT",
-    "recurse_submodules": false
+    "recurse_submodules": false,
+    "watch_upstream": true
   },
   {
     "name": "sculpt-keycaps",
@@ -13,6 +14,16 @@
     "upstream": "ergohaven/sculpt-keycaps",
     "default_branch": "main",
     "license": "GPL-3.0",
-    "recurse_submodules": false
+    "recurse_submodules": false,
+    "watch_upstream": true
+  },
+  {
+    "name": "z-butt",
+    "fork": "atiretoo/Z-Butt",
+    "upstream": "imyownyear/Z-Butt",
+    "default_branch": "master",
+    "license": "CC-BY-NC-SA-4.0",
+    "recurse_submodules": false,
+    "watch_upstream": false
   }
 ]

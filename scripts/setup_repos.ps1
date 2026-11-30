@@ -23,7 +23,7 @@ $repos = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
 foreach ($repo in $repos) {
     $siblingPath = Join-Path $ParentDir $repo.name
     $forkUrl = "https://github.com/$($repo.fork).git"
-    $upstreamUrl = "https://github.com/$($repo.upstream).git"
+    $watchUpstream = if ($null -ne $repo.PSObject.Properties['watch_upstream']) { [bool]$repo.watch_upstream } else { $true }
 
     Write-Host "=== $($repo.name) ($($repo.license)) ===" -ForegroundColor Cyan
 
@@ -42,28 +42,33 @@ foreach ($repo in $repos) {
         Write-Host "Sibling clone exists: $siblingPath"
     }
 
-    $remotes = & git -C $siblingPath remote
-    if ($LASTEXITCODE -ne 0) {
-        throw "git remote failed for $($repo.name)"
-    }
+    if ($watchUpstream -and $null -ne $repo.PSObject.Properties['upstream'] -and $repo.upstream) {
+        $upstreamUrl = "https://github.com/$($repo.upstream).git"
+        $remotes = & git -C $siblingPath remote
+        if ($LASTEXITCODE -ne 0) {
+            throw "git remote failed for $($repo.name)"
+        }
 
-    if ($remotes -contains "upstream") {
-        $currentUpstream = (& git -C $siblingPath remote get-url upstream).Trim()
-        if ($currentUpstream -ne $upstreamUrl) {
-            Write-Host "Updating upstream remote -> $upstreamUrl"
-            & git -C $siblingPath remote set-url upstream $upstreamUrl
-            if ($LASTEXITCODE -ne 0) { throw "Failed to update upstream remote for $($repo.name)" }
+        if ($remotes -contains "upstream") {
+            $currentUpstream = (& git -C $siblingPath remote get-url upstream).Trim()
+            if ($currentUpstream -ne $upstreamUrl) {
+                Write-Host "Updating upstream remote -> $upstreamUrl"
+                & git -C $siblingPath remote set-url upstream $upstreamUrl
+                if ($LASTEXITCODE -ne 0) { throw "Failed to update upstream remote for $($repo.name)" }
+            }
+        } else {
+            Write-Host "Adding upstream remote -> $upstreamUrl"
+            & git -C $siblingPath remote add upstream $upstreamUrl
+            if ($LASTEXITCODE -ne 0) { throw "Failed to add upstream remote for $($repo.name)" }
+        }
+
+        Write-Host "Fetching upstream..."
+        & git -C $siblingPath fetch upstream
+        if ($LASTEXITCODE -ne 0) {
+            throw "git fetch upstream failed for $($repo.name)"
         }
     } else {
-        Write-Host "Adding upstream remote -> $upstreamUrl"
-        & git -C $siblingPath remote add upstream $upstreamUrl
-        if ($LASTEXITCODE -ne 0) { throw "Failed to add upstream remote for $($repo.name)" }
-    }
-
-    Write-Host "Fetching upstream..."
-    & git -C $siblingPath fetch upstream
-    if ($LASTEXITCODE -ne 0) {
-        throw "git fetch upstream failed for $($repo.name)"
+        Write-Host "Skipping upstream remote setup (watch_upstream=false)."
     }
 
     $junctionPath = Join-Path $ReposDir $repo.name

@@ -36,17 +36,19 @@ Workspace for reviewing, customizing, and combining parametric CadQuery keycap g
 
 ## Architecture & Tracked Forks (Option C)
 
-The two upstream-forked keycap generators are kept as **independent sibling repositories** in the parent directory (`../keycap_playground_web` and `../sculpt-keycaps`) so each retains its own `.git`, `origin` (your fork), and `upstream` remotes for clean upstream pull requests. Gitignored Windows directory junctions under `repos/` expose both clones inside this single workspace, and [`src/paths.py`](src/paths.py) resolves them safely across normal checkouts and `git worktree` environments (with `KEYCAP_PLAYGROUND_WEB_DIR` / `SCULPT_KEYCAPS_DIR` env var overrides).
+The external keycap and mold repositories are kept as **independent sibling repositories** in the parent directory (`../keycap_playground_web`, `../sculpt-keycaps`, and `../z-butt`) so each retains its own `.git` history and remotes. Gitignored Windows directory junctions under `repos/` expose them inside this single workspace, and [`src/paths.py`](src/paths.py) resolves them safely across normal checkouts and `git worktree` environments (with `KEYCAP_PLAYGROUND_WEB_DIR`, `SCULPT_KEYCAPS_DIR`, and `Z_BUTT_DIR` env var overrides).
 
-| Repository | Fork | Upstream | Default Branch | License |
-| :--- | :--- | :--- | :--- | :--- |
-| `keycap_playground_web` | `atiretoo/keycap_playground_web` | `sa20001/keycap_playground_web` | `master` | MIT |
-| `sculpt-keycaps` | `atiretoo/sculpt-keycaps` | `ergohaven/sculpt-keycaps` | `main` | GPL-3.0 |
+| Repository | Fork | Upstream | Default Branch | Watch Upstream | License |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| `keycap_playground_web` | `atiretoo/keycap_playground_web` | `sa20001/keycap_playground_web` | `master` | Yes | MIT |
+| `sculpt-keycaps` | `atiretoo/sculpt-keycaps` | `ergohaven/sculpt-keycaps` | `main` | Yes | GPL-3.0 |
+| `z-butt` | `atiretoo/Z-Butt` | `imyownyear/Z-Butt` | `master` | No | CC-BY-NC-SA-4.0 |
 
 ### License Boundaries
 
 - Combined or experimental scripts in `src/` are licensed under **AGPLv3** (compatible with both GPLv3 and MIT).
 - When contributing back to `keycap_playground_web` (MIT), do **not** copy GPLv3 code from `sculpt-keycaps` unless you write an independent implementation or upstream agrees to relicense.
+- `z-butt` is **CC BY-NC-SA 4.0** (NonCommercial) and serves as the silicone mold master reference system; keep it strictly isolated and do **not** copy Z-Butt assets into `keycap_generators`.
 
 ### Local Repository Management
 

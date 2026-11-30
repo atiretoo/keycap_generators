@@ -10,6 +10,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 ENV_VAR_MAP = {
     "keycap_playground_web": "KEYCAP_PLAYGROUND_WEB_DIR",
     "sculpt-keycaps": "SCULPT_KEYCAPS_DIR",
+    "z-butt": "Z_BUTT_DIR",
 }
 
 
@@ -54,3 +55,8 @@ def keycap_playground_web_dir() -> Path:
 def sculpt_keycaps_dir() -> Path:
     """Return the resolved path to sculpt-keycaps."""
     return get_repo_path("sculpt-keycaps")
+
+
+def z_butt_dir() -> Path:
+    """Return the resolved path to z-butt."""
+    return get_repo_path("z-butt")

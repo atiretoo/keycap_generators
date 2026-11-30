@@ -17,6 +17,12 @@ if (-not (Test-Path -LiteralPath $ManifestPath)) {
 $repos = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
 
 foreach ($repo in $repos) {
+    $watchUpstream = if ($null -ne $repo.PSObject.Properties['watch_upstream']) { [bool]$repo.watch_upstream } else { $true }
+    if (-not $watchUpstream) {
+        Write-Host "`nSkipping $($repo.name) (watch_upstream=false)" -ForegroundColor DarkGray
+        continue
+    }
+
     $siblingPath = Join-Path $ParentDir $repo.name
     $junctionPath = Join-Path $ReposDir $repo.name
 
