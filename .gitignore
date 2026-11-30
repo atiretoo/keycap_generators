@@ -45,3 +45,7 @@ Thumbs.db
 # Local sibling repo junctions (created by scripts/setup_repos.ps1)
 repos/*
 !repos/README.md
+
+# Large generated meshes under diagnostics (keep metrics.json, REPORT.md, and scripts)
+diagnostics/**/outputs/**/*.stl
+diagnostics/**/outputs/**/*.step
