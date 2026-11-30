@@ -1,0 +1,18 @@
+[
+  {
+    "name": "keycap_playground_web",
+    "fork": "atiretoo/keycap_playground_web",
+    "upstream": "sa20001/keycap_playground_web",
+    "default_branch": "master",
+    "license": "MIT",
+    "recurse_submodules": false
+  },
+  {
+    "name": "sculpt-keycaps",
+    "fork": "atiretoo/sculpt-keycaps",
+    "upstream": "ergohaven/sculpt-keycaps",
+    "default_branch": "main",
+    "license": "GPL-3.0",
+    "recurse_submodules": false
+  }
+]

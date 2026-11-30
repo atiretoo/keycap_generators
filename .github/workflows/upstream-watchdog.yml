@@ -1,0 +1,38 @@
+name: Upstream Fork Watchdog
+
+on:
+  schedule:
+    # Runs every Tuesday at 06:37 UTC (1:37 AM EST / 2:37 AM EDT);
+    # gated below to execute every 2 weeks (even ISO weeks).
+    - cron: "37 6 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check bi-weekly schedule gate
+        id: gate
+        shell: bash
+        run: |
+          week=$((10#$(date -u +%V)))
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]] || (( week % 2 == 0 )); then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping odd ISO week ($week); watchdog runs every 2 weeks." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Checkout repository
+        if: steps.gate.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Check upstream forks
+        if: steps.gate.outputs.should_run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/check_upstream_gh.py
