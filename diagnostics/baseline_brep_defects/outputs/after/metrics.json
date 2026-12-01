@@ -1,0 +1,182 @@
+{
+  "mode": "after",
+  "prusaslicer_exe": "C:\\Program Files\\Prusa3D\\PrusaSlicer\\prusa-slicer-console.exe",
+  "keycap_playground_web": [
+    {
+      "name": "kpw_default_outward_shell",
+      "elapsed_s": 0.888,
+      "step_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_default_outward_shell.step",
+      "stl_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_default_outward_shell.stl",
+      "topology": {
+        "is_valid": true,
+        "solid_count": 1,
+        "face_count": 69,
+        "edge_count": 164,
+        "sliver_faces_lt_0_01_mm2": 0,
+        "short_edges_lt_0_1_mm": 0,
+        "nurbs_faces": 16,
+        "volume_mm3": 1037.86,
+        "bbox": {
+          "xmin": -9.474,
+          "xmax": 9.474,
+          "ymin": -9.474,
+          "ymax": 9.474,
+          "zmin": -0.269,
+          "zmax": 7.437,
+          "xlen": 18.949,
+          "ylen": 18.949,
+          "zlen": 7.707
+        }
+      },
+      "prusaslicer_info": {
+        "available": true,
+        "returncode": 0,
+        "stdout": "[kpw_default_outward_shell.stl]\nsize_x = 18.410000\nsize_y = 18.410000\nsize_z = 7.400000\nmin_x = -9.205000\nmin_y = -9.205000\nmin_z = -0.000000\nmax_x = 9.205000\nmax_y = 9.205000\nmax_z = 7.400000\nnumber_of_facets = 21426\nmanifold = yes\nnumber_of_parts =  1\nvolume = 1037.652954",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "kpw_dsa_embossed_floating",
+      "elapsed_s": 3.952,
+      "step_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_dsa_embossed_floating.step",
+      "stl_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_dsa_embossed_floating.stl",
+      "topology": {
+        "is_valid": true,
+        "solid_count": 1,
+        "face_count": 84,
+        "edge_count": 207,
+        "sliver_faces_lt_0_01_mm2": 0,
+        "short_edges_lt_0_1_mm": 2,
+        "nurbs_faces": 17,
+        "volume_mm3": 1011.274,
+        "bbox": {
+          "xmin": -9.346,
+          "xmax": 9.319,
+          "ymin": -9.346,
+          "ymax": 9.346,
+          "zmin": -0.141,
+          "zmax": 7.891,
+          "xlen": 18.665,
+          "ylen": 18.692,
+          "zlen": 8.033
+        }
+      },
+      "prusaslicer_info": {
+        "available": true,
+        "returncode": 0,
+        "stdout": "[kpw_dsa_embossed_floating.stl]\nsize_x = 18.410000\nsize_y = 18.410000\nsize_z = 7.891400\nmin_x = -9.205000\nmin_y = -9.205000\nmin_z = 0.000000\nmax_x = 9.205000\nmax_y = 9.205000\nmax_z = 7.891400\nnumber_of_facets = 29736\nmanifold = yes\ndegenerate_facets = 1\nfacets_removed = 1\nnumber_of_parts =  1\nvolume = 1006.346741",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "kpw_iso_enter_post_shell_fillet",
+      "elapsed_s": 1.922,
+      "step_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_iso_enter_post_shell_fillet.step",
+      "stl_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_iso_enter_post_shell_fillet.stl",
+      "topology": {
+        "is_valid": true,
+        "solid_count": 1,
+        "face_count": 163,
+        "edge_count": 397,
+        "sliver_faces_lt_0_01_mm2": 0,
+        "short_edges_lt_0_1_mm": 0,
+        "nurbs_faces": 24,
+        "volume_mm3": 1983.174,
+        "bbox": {
+          "xmin": -16.486,
+          "xmax": 12.604,
+          "ymin": -18.925,
+          "ymax": 20.148,
+          "zmin": -1.018,
+          "zmax": 6.58,
+          "xlen": 29.09,
+          "ylen": 39.073,
+          "zlen": 7.598
+        }
+      },
+      "prusaslicer_info": {
+        "available": true,
+        "returncode": 0,
+        "stdout": "[kpw_iso_enter_post_shell_fillet.stl]\nsize_x = 27.934999\nsize_y = 38.574425\nsize_z = 6.500002\nmin_x = -16.348749\nmin_y = -18.730000\nmin_z = -0.000002\nmax_x = 11.586250\nmax_y = 19.844425\nmax_z = 6.500000\nnumber_of_facets = 39412\nmanifold = yes\nnumber_of_parts =  1\nvolume = 1982.157959",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "kpw_think_2_25u_flush_stem_cut",
+      "elapsed_s": 1.037,
+      "step_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_think_2_25u_flush_stem_cut.step",
+      "stl_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\kpw_think_2_25u_flush_stem_cut.stl",
+      "topology": {
+        "is_valid": true,
+        "solid_count": 1,
+        "face_count": 153,
+        "edge_count": 364,
+        "sliver_faces_lt_0_01_mm2": 0,
+        "short_edges_lt_0_1_mm": 0,
+        "nurbs_faces": 16,
+        "volume_mm3": 1625.015,
+        "bbox": {
+          "xmin": -21.604,
+          "xmax": 21.441,
+          "ymin": -9.548,
+          "ymax": 10.457,
+          "zmin": -1.252,
+          "zmax": 6.794,
+          "xlen": 43.046,
+          "ylen": 20.005,
+          "zlen": 8.046
+        }
+      },
+      "prusaslicer_info": {
+        "available": true,
+        "returncode": 0,
+        "stdout": "[kpw_think_2_25u_flush_stem_cut.stl]\nsize_x = 42.222500\nsize_y = 18.410000\nsize_z = 6.500000\nmin_x = -21.111250\nmin_y = -9.205000\nmin_z = 0.000000\nmax_x = 21.111250\nmax_y = 9.205000\nmax_z = 6.500000\nnumber_of_facets = 27600\nmanifold = yes\nnumber_of_parts =  1\nvolume = 1624.405396",
+        "stderr": ""
+      }
+    }
+  ],
+  "sculpt_keycaps": [
+    {
+      "name": "sculpt_single_label_homing",
+      "elapsed_s": 8.541,
+      "step_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\sculpt_single_label_homing.step",
+      "stl_path": "diagnostics\\baseline_brep_defects\\outputs\\after\\sculpt_single_label_homing.stl",
+      "topology": {
+        "is_valid": true,
+        "solid_count": 13,
+        "face_count": 502,
+        "edge_count": 1249,
+        "sliver_faces_lt_0_01_mm2": 0,
+        "short_edges_lt_0_1_mm": 16,
+        "nurbs_faces": 39,
+        "volume_mm3": 1366.683,
+        "bbox": {
+          "xmin": -9.066,
+          "xmax": 9.049,
+          "ymin": -9.26,
+          "ymax": 9.04,
+          "zmin": -0.0,
+          "zmax": 16.297,
+          "xlen": 18.115,
+          "ylen": 18.3,
+          "zlen": 16.297
+        }
+      },
+      "prusaslicer_info": {
+        "available": true,
+        "returncode": 0,
+        "stdout": "[sculpt_single_label_homing.stl]\nsize_x = 18.049999\nsize_y = 18.219120\nsize_z = 16.233772\nmin_x = -9.025000\nmin_y = -9.194120\nmin_z = 0.000000\nmax_x = 9.025000\nmax_y = 9.025000\nmax_z = 16.233772\nnumber_of_facets = 29866\nmanifold = yes\nnumber_of_parts =  13\nvolume = 1366.364746",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "sculpt_empty_layout_crash",
+      "error": null
+    },
+    {
+      "name": "sculpt_zero_margin_corner_radius",
+      "error": null,
+      "wire_valid": true
+    }
+  ]
+}

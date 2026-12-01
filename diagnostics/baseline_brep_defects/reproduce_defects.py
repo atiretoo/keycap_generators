@@ -157,8 +157,11 @@ def run_kpw_cases(out_dir: Path, prusaslicer_exe: str | None) -> list[dict]:
             }
         )
 
-    # Case 2: DSA 1u + EMBOSSED legend at Z=keyHeight -> floating disconnected solid
+    # Case 2: DSA 1u + EMBOSSED legend via worker.fullGenerator
     t0 = time.perf_counter()
+    from keycap_generator.generate.worker import fullGenerator
+    from keycap_generator.utilities import Tasks
+
     assy2, key_h2 = generate_keycap(
         key_profile="dsa",
         widthU=KeyUnit.U1,
@@ -170,9 +173,33 @@ def run_kpw_cases(out_dir: Path, prusaslicer_exe: str | None) -> list[dict]:
     font_path = str(
         keycap_playground_web_dir() / "templates" / "think" / "ChakraPetch-Bold.ttf"
     )
-    legend_wp = _draw_legend("A", 5.0, font_path, 0.5, "center", "center")
-    dsa_cap = assy2.objects[KEYCAP_ID].obj
-    embossed = dsa_cap.union(legend_wp.translate((0, 0, key_h2)))
+    job = {
+        "legend_list": [
+            {
+                "legend": "A",
+                "fontPath": font_path,
+                "font_size": 5.0,
+                "trans": (0, 0, 0),
+                "rotation": (0, 0, 0),
+                "halign": "center",
+                "valign": "center",
+            }
+        ],
+        "keycapShape": "dsa_1u",
+        "primaryKey": "A",
+        "hash": "h1",
+        "taskValue": Tasks.EMBOSSED,
+        "row": 1,
+        "index": 0,
+        "spillRow": 0,
+        "widthU": KeyUnit.U1,
+        "heightU": KeyUnit.U1,
+        "layoutIndex": 0,
+    }
+    res2 = fullGenerator(
+        job, "think", "iso", "dsa", 0.5, {"dsa_1u": (assy2, key_h2)}, [Tasks.EMBOSSED], str(out_dir)
+    )
+    embossed = res2[0][0].objects[KEYCAP_ID].obj
     results.append(
         export_and_audit(
             "kpw_dsa_embossed_floating",
